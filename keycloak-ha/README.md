@@ -79,11 +79,21 @@ cd labs_pcis/lab2-keycloak-ha
 docker compose up -d --build
 ```
 
+Подтверждение:
+
+<img width="602" height="260" alt="image" src="https://github.com/user-attachments/assets/c8731bac-4329-43e9-a211-479540fd48c5" />
+
+
 Проверить состояние сервисов:
 
 ```bash
 docker compose ps
 ```
+
+Подтверждение:
+
+<img width="706" height="305" alt="image" src="https://github.com/user-attachments/assets/1ac7ac45-200d-4ac1-81b8-0c72b5752503" />
+
 
 Просмотреть журналы при необходимости:
 
@@ -154,6 +164,17 @@ docker compose exec proxy wget -qO- http://keycloak1:8080/realms/cloud-demo/.wel
 docker compose exec proxy wget -qO- http://keycloak2:8080/realms/cloud-demo/.well-known/openid-configuration
 ```
 
+Подтверждение:
+
+<img width="560" height="324" alt="image" src="https://github.com/user-attachments/assets/f585e0c8-9c53-421a-89f1-38b90e5e9fa4" />
+
+<img width="959" height="329" alt="image" src="https://github.com/user-attachments/assets/2be9ec8b-e538-43e5-b451-67806dc62ad3" />
+
+<img width="950" height="129" alt="image" src="https://github.com/user-attachments/assets/69b07a92-d6d9-4c32-8232-5f0ea875a9aa" />
+
+
+
+
 ### 8.3. Проверка авторизации пользователя
 
 1. Открыть `http://localhost:8080`.
@@ -162,6 +183,13 @@ docker compose exec proxy wget -qO- http://keycloak2:8080/realms/cloud-demo/.wel
 4. Убедиться, что после успешной авторизации пользователь возвращается в приложение.
 5. Проверить получение информации о текущем пользователе через реализованный API BFF.
 
+Подтверждение:
+
+<img width="959" height="494" alt="image" src="https://github.com/user-attachments/assets/d66e3e5f-257e-4216-9093-5b3ca95a703b" />
+
+<img width="959" height="404" alt="image" src="https://github.com/user-attachments/assets/19f7233e-3d2e-4ca7-87e5-3b4527d87e5d" />
+
+
 ### 8.4. Проверка работы при отказе одной реплики Keycloak
 
 Для проверки доступности сервиса авторизации остановить первую реплику:
@@ -169,6 +197,9 @@ docker compose exec proxy wget -qO- http://keycloak2:8080/realms/cloud-demo/.wel
 ```bash
 docker compose stop keycloak1
 ```
+Подтверждение:
+
+<img width="709" height="76" alt="image" src="https://github.com/user-attachments/assets/334f5182-74d9-4f58-a7fd-7b3c2744271d" />
 
 Проверить доступность конфигурации OpenID Connect через proxy:
 
@@ -176,7 +207,21 @@ docker compose stop keycloak1
 http://localhost:8081/realms/cloud-demo/.well-known/openid-configuration
 ```
 
+Подтверждение: 
+
+<img width="959" height="521" alt="image" src="https://github.com/user-attachments/assets/54be44b0-8569-4405-be5c-08e1564c1173" />
+
+<img width="704" height="197" alt="image" src="https://github.com/user-attachments/assets/c22ab9d9-d793-4a13-81db-fd58b4529825" />
+
+<img width="705" height="216" alt="image" src="https://github.com/user-attachments/assets/2b4d54fd-aa23-410c-99c1-13b8a59ba587" />
+
+
 Убедиться, что запрос продолжает обрабатываться второй репликой.
+
+Подтверждение повторным входом при отключенном keycloak1:
+
+<img width="959" height="412" alt="image" src="https://github.com/user-attachments/assets/f73232c0-94ce-43e2-886a-8fd56916b19f" />
+
 
 После проверки восстановить первую реплику:
 
@@ -189,6 +234,15 @@ docker compose start keycloak1
 ```bash
 docker compose stop keycloak2
 ```
+
+Проверяем, отключив keycloak2:
+
+<img width="708" height="316" alt="image" src="https://github.com/user-attachments/assets/e84a13f7-9b0e-46a0-ab4d-a6c4238e7620" />
+
+Вход также прошел успешно:
+
+<img width="959" height="407" alt="image" src="https://github.com/user-attachments/assets/263c980f-b9de-4810-a834-3d907e6126bb" />
+
 
 После проверки вернуть её:
 
