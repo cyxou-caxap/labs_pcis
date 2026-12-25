@@ -87,6 +87,7 @@ docker compose ps
 - `web`.
 
 Подтверждение:
+
 <img width="609" height="354" alt="image" src="https://github.com/user-attachments/assets/aef5c7b2-af3c-4cd9-bcde-73b33100d919" />
 
 ### 5.2. Проверка состояния Patroni
