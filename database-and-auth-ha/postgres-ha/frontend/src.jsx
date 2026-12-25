@@ -1,0 +1,5 @@
+import React,{useEffect,useState} from "react";import{createRoot}from"react-dom/client";import"./style.css";
+function App(){const [health,setHealth]=useState(null),[notes,setNotes]=useState([]),[body,setBody]=useState("");
+async function load(){try{setHealth(await(await fetch("/api/health")).json());setNotes(await(await fetch("/api/notes")).json())}catch(e){setHealth({ok:false,error:String(e)})}}useEffect(()=>{load();const t=setInterval(load,4000);return()=>clearInterval(t)},[]);
+async function add(e){e.preventDefault();await fetch("/api/notes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({body})});setBody("");load()}
+return <main><h1>PostgreSQL HA — демонстрация</h1><p>Состояние БД: {health?.ok?"доступна":"ошибка/нет соединения"} {health?.replica?"(standby)":"(primary)"}</p><pre>{JSON.stringify(health,null,2)}</pre><form onSubmit={add}><input value={body} onChange={e=>setBody(e.target.value)} placeholder="Новая запись"/><button>Сохранить</button></form><h2>Записи</h2>{notes.map(n=><p key={n.id}>#{n.id} {n.body}</p>)}</main>}createRoot(document.getElementById("root")).render(<App/>);

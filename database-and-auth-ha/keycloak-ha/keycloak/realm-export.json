@@ -1,0 +1,6 @@
+{
+ "realm":"cloud-demo","enabled":true,"displayName":"Cloud Applications Demo",
+ "clients":[{"clientId":"demo-bff","name":"Demo BFF","enabled":true,"protocol":"openid-connect","publicClient":false,"secret":"change-this-client-secret","standardFlowEnabled":true,"directAccessGrantsEnabled":false,"redirectUris":["http://localhost:8080/auth/callback"],"webOrigins":["http://localhost:8080"],"attributes":{"pkce.code.challenge.method":"S256","post.logout.redirect.uris":"http://localhost:8080/*"}}],
+ "roles":{"realm":[{"name":"user"},{"name":"admin"}]},
+ "users":[{"username":"student","enabled":true,"emailVerified":true,"email":"student@example.test","firstName":"Test","lastName":"Student","credentials":[{"type":"password","value":"Student123!","temporary":false}],"realmRoles":["user"]}]
+}
